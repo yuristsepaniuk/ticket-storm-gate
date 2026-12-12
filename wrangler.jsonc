@@ -1,0 +1,23 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "ticket-storm-gate",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-09-01",
+	// Plain values, visible in the dashboard. Never put secrets here.
+	"vars": {
+		"EVENT_ID": "101"
+	},
+	// Replace "please_fill_it" with the id printed by:
+	//   npx wrangler kv namespace create QUEUE_STATE
+	// "remote": true means `wrangler dev` uses this real namespace too.
+	"kv_namespaces": [
+		{
+			"binding": "QUEUE_STATE",
+			"id": "please_fill_it",
+			"remote": true
+		}
+	],
+	"observability": {
+		"enabled": true
+	}
+}
